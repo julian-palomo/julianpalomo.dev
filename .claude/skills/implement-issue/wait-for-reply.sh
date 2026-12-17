@@ -2,9 +2,10 @@
 # Waits, bounded, for the owner's reply on an issue or PR: every 2 minutes, for
 # up to 60, it looks for a comment (on a PR also a review or a line comment)
 # that was created after <since>, whose author association is OWNER and whose
-# first line isn't one of Claude Code's three fixed ones. Anyone else's comment
+# first line isn't one of Claude Code's four fixed ones. Anyone else's comment
 # is skipped, even when it is the only new one: the repo is public. Match the
-# owner by association, never by login: a renamed account keeps OWNER.
+# owner by association, never by login: a renamed account keeps OWNER. The
+# cloud session's `Verdict:` review has no marker, so it ends the wait.
 #
 # <since> is the time of the newest owner comment or review already read, never
 # the caller's own later message: a reply posted between the two would be older
@@ -43,7 +44,7 @@ limit=${WAIT_LIMIT:-3600}
 
 # ISO 8601 UTC timestamps compare correctly as strings.
 select_replies() { # time-field
-  printf '.[] | select(.author_association == "OWNER" and (.%s // "") > "%s" and ((.body // "") | test("^(Plan|Reply|Mailbox) from local Claude Code") | not)) | "\\(.%s) \\(.html_url)"' \
+  printf '.[] | select(.author_association == "OWNER" and (.%s // "") > "%s" and ((.body // "") | test("^(Plan|Plan review|Reply|Mailbox) from local Claude Code") | not)) | "\\(.%s) \\(.html_url)"' \
     "$1" "$since" "$1"
 }
 
