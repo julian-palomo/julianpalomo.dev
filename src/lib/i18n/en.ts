@@ -345,8 +345,14 @@ export const en = {
         },
         {
           plain:
-            "Before any code, it writes its plan on the task and leaves a note in its mailbox.",
-          technical: 'A plan comment on issue #87, then the pointer "plan: #87" on the mailbox PR.',
+            "Before any code, it writes a plan, and a second AI agent that didn't write it checks the plan against the task.",
+          technical: "The plan-reviewer subagent, read-only, answers APPROVED, CHANGES or OWNER.",
+        },
+        {
+          plain:
+            "It posts the plan and the review on the task. When the plan needs an OK, it leaves a note in its mailbox.",
+          technical:
+            'Plan and plan review comments on issue #87, then the pointer "plan: #87" on the mailbox PR.',
         },
         {
           plain: "The note wakes the supervisor.",
@@ -358,8 +364,9 @@ export const en = {
           technical: "An owner comment on the issue, posted after the plan: the OK.",
         },
         {
-          plain: "The session sees the OK and builds it.",
-          technical: "wait-for-reply.sh checks every 2 minutes; then it implements.",
+          plain:
+            "The session sees the OK, or the reviewer's approval on a simple task, and builds it.",
+          technical: "wait-for-reply.sh checks every 2 minutes; then it implements, tests first.",
         },
         {
           plain:
@@ -372,9 +379,10 @@ export const en = {
           technical: '/ship-pr, CI green, then "ready: PR #N" on the mailbox PR.',
         },
         {
-          plain: "The supervisor reviews the change and tries it on a preview of the site.",
+          plain:
+            "The supervisor reviews the change, tries it on a preview of the site and opens its review with a verdict.",
           technical:
-            "A review on the PR, a test on its Workers preview, and the run-evals label if it touches the bot.",
+            'A review on the PR that starts "Verdict: changes requested" or "Verdict: ready for the owner", a test on its Workers preview, and the run-evals label if it touches the bot.',
         },
         {
           plain: "It tells me what it found, in plain words.",
@@ -392,6 +400,7 @@ export const en = {
       ".claude/rules/claims.md": "The rules for claims",
       "docs/adr/2026-11-02-cached-suggestion-answers.md": "The decision on stored answers",
       ".claude/skills/implement-issue/SKILL.md": "The implement-issue skill",
+      ".claude/agents/plan-reviewer.md": "The plan reviewer",
       "AGENTS.md#2-workflow": "AGENTS.md: the workflow",
       ".claude/README.md": "The Claude Code setup",
       ".claude/skills/ship-pr/SKILL.md": "The ship-pr skill",

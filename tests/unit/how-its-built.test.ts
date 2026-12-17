@@ -80,7 +80,7 @@ describe("the diagrams' copy", () => {
     const text = t("en", "howItsBuilt")
       .cycle.steps.map((step) => step.technical)
       .join(" ");
-    for (const reviewer of ["constraint-reviewer", "docs-truth-checker"]) {
+    for (const reviewer of ["plan-reviewer", "constraint-reviewer", "docs-truth-checker"]) {
       expect(text).toContain(reviewer);
       expect(existsSync(`.claude/agents/${reviewer}.md`), reviewer).toBe(true);
     }

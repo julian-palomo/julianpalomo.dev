@@ -63,8 +63,8 @@ describe("the ring", () => {
 });
 
 describe("the cycle", () => {
-  it("has ten steps, each starting where the one before it ended", () => {
-    expect(CYCLE_STEPS).toHaveLength(10);
+  it("has eleven steps, each starting where the one before it ended", () => {
+    expect(CYCLE_STEPS).toHaveLength(11);
     CYCLE_STEPS.slice(1).forEach((step, index) => {
       expect(step.from).toBe(CYCLE_STEPS[index]?.to);
     });
@@ -72,8 +72,8 @@ describe("the cycle", () => {
 
   it("starts again after the last step", () => {
     expect(nextStep(0)).toBe(1);
-    expect(isLastStep(9)).toBe(true);
-    expect(nextStep(9)).toBe(0);
+    expect(isLastStep(10)).toBe(true);
+    expect(nextStep(10)).toBe(0);
   });
 
   it("has no step before the first", () => {

@@ -306,9 +306,15 @@ export const es: Messages = {
         },
         {
           plain:
-            "Antes de escribir código, escribe su plan en la tarea y deja una nota en su buzón.",
+            "Antes de escribir código, escribe un plan, y un segundo agente de IA que no lo ha escrito lo comprueba contra la tarea.",
           technical:
-            'Un comentario con el plan en el issue #87, y luego el aviso "plan: #87" en el PR del buzón.',
+            "El subagente plan-reviewer, de solo lectura, responde APPROVED, CHANGES u OWNER.",
+        },
+        {
+          plain:
+            "Publica el plan y la revisión en la tarea. Cuando el plan necesita un OK, deja una nota en su buzón.",
+          technical:
+            'Comentarios con el plan y su revisión en el issue #87, y luego el aviso "plan: #87" en el PR del buzón.',
         },
         {
           plain: "La nota despierta al supervisor.",
@@ -320,8 +326,10 @@ export const es: Messages = {
           technical: "Un comentario del dueño en el issue, publicado después del plan: el OK.",
         },
         {
-          plain: "La sesión ve el OK y lo construye.",
-          technical: "wait-for-reply.sh mira cada 2 minutos; luego implementa.",
+          plain:
+            "La sesión ve el OK, o la aprobación del revisor en una tarea sencilla, y lo construye.",
+          technical:
+            "wait-for-reply.sh mira cada 2 minutos; luego implementa, con los tests primero.",
         },
         {
           plain:
@@ -334,9 +342,10 @@ export const es: Messages = {
           technical: '/ship-pr, CI en verde, y luego "ready: PR #N" en el PR del buzón.',
         },
         {
-          plain: "El supervisor revisa el cambio y lo prueba en una vista previa de la web.",
+          plain:
+            "El supervisor revisa el cambio, lo prueba en una vista previa de la web y empieza su revisión con un veredicto.",
           technical:
-            "Una revisión en el PR, una prueba en su vista previa de Workers, y la etiqueta run-evals si toca el bot.",
+            'Una revisión en el PR que empieza por "Verdict: changes requested" o "Verdict: ready for the owner", una prueba en su vista previa de Workers, y la etiqueta run-evals si toca el bot.',
         },
         {
           plain: "Me cuenta lo que ha encontrado, en palabras sencillas.",
@@ -353,6 +362,7 @@ export const es: Messages = {
       ".claude/rules/claims.md": "Las reglas de los claims",
       "docs/adr/2026-11-02-cached-suggestion-answers.md": "La decisión de guardar respuestas",
       ".claude/skills/implement-issue/SKILL.md": "La skill implement-issue",
+      ".claude/agents/plan-reviewer.md": "El revisor de planes",
       "AGENTS.md#2-workflow": "AGENTS.md: el flujo de trabajo",
       ".claude/README.md": "La configuración de Claude Code",
       ".claude/skills/ship-pr/SKILL.md": "La skill ship-pr",

@@ -1146,12 +1146,12 @@ language toggle goes to the same page in the other language.
 - **Part 3, "How I built it": a cycle.** Four actors on a diamond: Me (top,
   in `accent`, "I decide"), Claude Code (right, drawn as a small stack, "one
   session per task"), GitHub (bottom, "tasks and mailboxes") and Supervisor
-  (left, "Claude, in the app"). Ten steps, which the visitor walks through
+  (left, "Claude, in the app"). Eleven steps, which the visitor walks through
   with "Previous step", "Next step" ("Start again" on the last) and "N of
-  10"; nothing plays by itself. Each step's line marches in `accent` from one
+  11"; nothing plays by itself. Each step's line marches in `accent` from one
   actor to the next, a dot moves to the one that receives the change, and
   that actor gets an `accent` ring; it pulses when the step stays with it,
-  as with the two reviewers.
+  as with the plan reviewer and the two diff reviewers.
   - **Under it** (beside it from `lg`), a card with a two-way switch, "In
     plain words" | "For developers" ("En palabras sencillas" | "Para
     desarrolladores"), then the step's actors ("Me → Claude Code") and its
