@@ -334,8 +334,7 @@ export const es: Messages = {
         {
           plain:
             "Dos revisores de IA leen el cambio: uno comprueba que se cumplen las reglas, y el otro que la documentación sigue diciendo la verdad.",
-          technical:
-            "/handoff: pnpm check, los tests, y luego constraint-reviewer y docs-truth-checker.",
+          technical: "/handoff: pnpm verify, y luego constraint-reviewer y docs-truth-checker.",
         },
         {
           plain: "Envía el cambio a GitHub y deja otra nota.",

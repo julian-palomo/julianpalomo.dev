@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # PreToolUse hook for the Bash tool. Blocks (exit 2, reason on stderr) the git
-# and GitHub commands AGENTS.md §1 forbids, a commit that skips the pre-commit
-# hook, and any command that could write src/content/claims.json, and returns an "ask" decision for
+# and GitHub commands AGENTS.md §1 forbids, `git commit --no-verify` / `-n`
+# (LEFTHOOK=0 isn't caught), and any command that could write src/content/claims.json, and returns an "ask" decision for
 # discarding changes, dependency changes and anything wrangler. Everything else exits
 # 0 with no output, which leaves the normal permission flow in charge.
 #

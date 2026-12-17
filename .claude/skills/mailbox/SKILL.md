@@ -27,7 +27,7 @@ The pointer is exactly one of:
 
 | Pointer          | When                                                                     |
 | ---------------- | ------------------------------------------------------------------------ |
-| `plan: #N`       | The plan is posted on issue #N.                                          |
+| `plan: #N`       | The plan and its review are posted on issue #N, and it waits for an OK.  |
 | `ready: PR #N`   | PR #N is open, CI is green and it is ready for review.                   |
 | `replied: PR #N` | A review of PR #N has been applied and answered on the PR.               |
 | `blocked: #N`    | Stopped with a question for Julián, posted on issue or PR #N beforehand. |

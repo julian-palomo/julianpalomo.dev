@@ -371,8 +371,7 @@ export const en = {
         {
           plain:
             "Two AI reviewers read the change: one checks the rules are kept, the other that the docs still tell the truth.",
-          technical:
-            "/handoff: pnpm check, tests, then constraint-reviewer and docs-truth-checker.",
+          technical: "/handoff: pnpm verify, then constraint-reviewer and docs-truth-checker.",
         },
         {
           plain: "It sends the change to GitHub and leaves another note.",
