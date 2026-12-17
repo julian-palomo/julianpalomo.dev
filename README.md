@@ -157,6 +157,7 @@ pnpm dev
 | `pnpm test:hooks`       | Runs the tests for the Claude Code hooks in `.claude/hooks/` and two skill scripts, `wait-for-reply.sh` and `create-check.sh`.                                            |
 | `pnpm eval`             | Asks the real assistant the eval cases and has a second model judge the answers. Costs money: about $0.09, then $0.01–0.02 a case. `-t <case-id>` runs one.               |
 | `pnpm knip`             | Reports unused files, exports and dependencies.                                                                                                                           |
+| `pnpm verify`           | Runs Biome without fixing, `tsc`, knip, the unit tests and the hook tests: what CI checks short of the build, e2e and the evals.                                          |
 | `pnpm db:migrate:local` | Applies the D1 migrations to the local database in `.wrangler/state`.                                                                                                     |
 | `pnpm og`               | Rewrites the link preview images and the icons in `public/` from a card drawn with the site's own components (`scripts/og/`). Run it after changing the name or the role. |
 | `pnpm sounds`           | Builds the sound sprite in `public/sounds/` from one file per sound in `sounds/` (`docs/sounds.md`). Needs ffmpeg.                                                        |
