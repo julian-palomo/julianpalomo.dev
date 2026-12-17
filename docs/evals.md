@@ -61,7 +61,7 @@ an upgrade such as the AI SDK's can change the answers. The exact list is in
 [`.claude/rules/evals.md`](../.claude/rules/evals.md). A push never starts
 it, so a doc fix or a merge of `main` doesn't pay for another run
 ([evals on a label](adr/2026-10-29-evals-on-a-label.md)). Julian adds the
-label, or the cloud reviewer does once the other checks are green; Claude Code
+label, or the cloud session does once the other checks are green; Claude Code
 never does.
 
 - On a pull request that changes those paths, every run that doesn't measure
