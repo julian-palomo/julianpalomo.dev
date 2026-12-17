@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # PreToolUse hook for the Bash tool. Blocks (exit 2, reason on stderr) the git
-# and GitHub commands AGENTS.md §1 forbids and any command that could write
-# src/content/claims.json, and returns an "ask" decision for
+# and GitHub commands AGENTS.md §1 forbids, a commit that skips the pre-commit
+# hook, and any command that could write src/content/claims.json, and returns an "ask" decision for
 # discarding changes, dependency changes and anything wrangler. Everything else exits
 # 0 with no output, which leaves the normal permission flow in charge.
 #
@@ -104,6 +104,16 @@ while IFS= read -r raw; do
   fi
   if printf '%s' "$g" | grep -qE '^git +commit( |$).*--amend'; then
     block "git commit --amend rewrites history. Make a new commit."
+  fi
+  # Quoted text (a commit message) is dropped first, so a message that
+  # mentions the flag still commits. A short-flag cluster counts only when
+  # every letter before the n takes no value, so -uno (-u no) and -minit
+  # (-m init) commit. git takes --no-veri and --no-verif for --no-verify;
+  # anything shorter is ambiguous with --no-verbose, and git refuses it.
+  if printf '%s' "$g" | grep -qE '^git +commit( |$)' &&
+    printf '%s' "$g" | sed -E "s/\"[^\"]*\"//g; s/'[^']*'//g" |
+    grep -qE '[[:space:]](--no-veri(fy?)?|-[aeiopqsv]*n[a-zA-Z]*)([[:space:]]|$)'; then
+    block "git commit --no-verify / -n skips the lefthook pre-commit hook (Biome on the staged files). Commit without it and fix what the hook reports."
   fi
   if printf '%s' "$g" | grep -qE '^git +reset( |$).*--hard'; then
     block "git reset --hard discards work."
