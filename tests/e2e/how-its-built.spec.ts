@@ -126,18 +126,20 @@ test.describe("the ring", () => {
 
 test.describe("the cycle", () => {
   const copy = en.howItsBuilt.cycle;
+  const steps = CYCLE_STEPS.length;
   const next = (page: Page) => cycle(page).getByRole("button", { name: copy.next });
 
-  test("Next moves to step 2 of 10, and Previous comes back", async ({ page }) => {
+  test("Next moves to step 2, and Previous comes back", async ({ page }) => {
     await page.goto("/how-its-built");
-    await expect(cycle(page).getByText(copy.position(1, 10))).toBeVisible();
+    await expect(cycle(page).getByText(copy.position(1, steps))).toBeVisible();
     await next(page).click();
-    await expect(cycle(page).getByText(copy.position(2, 10))).toBeVisible();
+    await expect(cycle(page).getByText(copy.position(2, steps))).toBeVisible();
+    // Step 2, the plan review, stays with Claude Code, so it names one actor.
     await expect(cycle(page).getByRole("heading", { level: 3 })).toHaveText(
-      `${copy.actors.claudeCode.name} → ${copy.actors.github.name}`,
+      copy.actors.claudeCode.name,
     );
     await cycle(page).getByRole("button", { name: copy.previous }).click();
-    await expect(cycle(page).getByText(copy.position(1, 10))).toBeVisible();
+    await expect(cycle(page).getByText(copy.position(1, steps))).toBeVisible();
   });
 
   test("Previous does nothing on the first step", async ({ page }) => {
@@ -148,7 +150,7 @@ test.describe("the cycle", () => {
     await previous.focus();
     await page.keyboard.press("Enter");
     await expect(previous).toBeFocused();
-    await expect(cycle(page).getByText(copy.position(1, 10))).toBeVisible();
+    await expect(cycle(page).getByText(copy.position(1, steps))).toBeVisible();
   });
 
   test("For developers shows the technical line and its link", async ({ page }) => {
@@ -168,14 +170,14 @@ test.describe("the cycle", () => {
     await expect(cycle(page).getByText(copy.steps[1]?.technical ?? "")).toBeVisible();
   });
 
-  test('Next on step 10 says "Start again", and starts again', async ({ page }) => {
+  test('Next on the last step says "Start again", and starts again', async ({ page }) => {
     await page.goto("/how-its-built");
-    for (let step = 1; step < 10; step += 1) await next(page).click();
-    await expect(cycle(page).getByText(copy.position(10, 10))).toBeVisible();
+    for (let step = 1; step < steps; step += 1) await next(page).click();
+    await expect(cycle(page).getByText(copy.position(steps, steps))).toBeVisible();
     const again = cycle(page).getByRole("button", { name: copy.again });
     await expect(again).toBeVisible();
     await again.click();
-    await expect(cycle(page).getByText(copy.position(1, 10))).toBeVisible();
+    await expect(cycle(page).getByText(copy.position(1, steps))).toBeVisible();
   });
 });
 

@@ -46,3 +46,5 @@ files are the answer, written down at the time instead of remembered later.
 | 2026-11-02 | [The suggested questions are answered from a cache](2026-11-02-cached-suggestion-answers.md)                        |
 | 2026-11-13 | [TanStack Redact: lighter, but it re-renders the whole page on hydration](2026-11-13-tanstack-redact-experiment.md) |
 | 2026-11-14 | [The React Compiler: less scripting, a little more JavaScript](2026-11-14-react-compiler-experiment.md)             |
+| 2026-12-17 | [Every plan is reviewed by a second agent](2026-12-17-every-plan-is-reviewed.md)                                    |
+| 2026-12-17 | [The cloud review applies fixes only when they close it](2026-12-17-fixes-after-a-review.md)                        |

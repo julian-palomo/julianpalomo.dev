@@ -11,6 +11,7 @@ const DOCS = [
   ".claude/rules/claims.md",
   "docs/adr/2026-11-02-cached-suggestion-answers.md",
   ".claude/skills/implement-issue/SKILL.md",
+  ".claude/agents/plan-reviewer.md",
   "AGENTS.md#2-workflow",
   ".claude/README.md",
   ".claude/skills/ship-pr/SKILL.md",
