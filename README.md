@@ -260,6 +260,8 @@ each decision is recorded as it's made, one file each, in
 
 - [`AGENTS.md`](AGENTS.md): instructions for AI coding agents working on the
   repo.
+- [Glossary](GLOSSARY.md): one word for each concept of the site and of
+  how it's built, and the words to avoid.
 - [How a question is answered](docs/architecture.md): the path of one question
   through the limits, the model, its tools and the citation check.
 - [`DESIGN.md`](DESIGN.md): how the site looks, moves and sounds: colours,
