@@ -1,5 +1,5 @@
 /**
- * The cycle on How it's built: how a change goes round four actors, in ten
+ * The cycle on How it's built: how a change goes round four actors, in eleven
  * steps the visitor walks through (DESIGN.md section 18). Pure, so it can be
  * unit-tested; `src/components/how/Cycle.tsx` draws it.
  */
@@ -21,6 +21,7 @@ export type CycleStep = { from: Actor; to: Actor; doc: Doc };
 
 export const CYCLE_STEPS = [
   { from: "me", to: "claudeCode", doc: ".claude/skills/implement-issue/SKILL.md" },
+  { from: "claudeCode", to: "claudeCode", doc: ".claude/agents/plan-reviewer.md" },
   { from: "claudeCode", to: "github", doc: "AGENTS.md#2-workflow" },
   { from: "github", to: "supervisor", doc: "AGENTS.md#2-workflow" },
   { from: "supervisor", to: "github", doc: "AGENTS.md#2-workflow" },

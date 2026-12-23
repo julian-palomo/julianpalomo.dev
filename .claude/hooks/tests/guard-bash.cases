@@ -20,6 +20,11 @@ pass  | git add .claude/settings.json
 pass  | git commit -m "add the home page"
 pass  | git commit -m "add .claude config for claude code"
 pass  | git commit -m "format files regenerated with biome"
+pass  | git commit -m "block --no-verify for agents"
+pass  | git commit -m 'no -n here'
+pass  | git commit -uno -m "x"
+pass  | git commit -minit
+pass  | git log -n 3
 pass  | git push -u origin feat/x
 pass  | git push
 pass  | git fetch origin
@@ -72,6 +77,16 @@ block | git add :/
 block | cd src && git add .
 block | git add src/lib/site.ts && git add -A
 block | git commit --amend --no-edit
+block | git commit --no-verify -m "x"
+block | git commit --no-verif -m "x"
+block | git commit --no-veri -m "x"
+block | git commit -n -m "x"
+block | git commit -nm "x"
+block | git commit -anm "x"
+block | git commit -vn -m "x"
+block | git commit -am "x" --no-verify
+block | git -C ../other commit --no-verify -m "x"
+block | cd src && git commit -n -m "x"
 block | git commit -m "x" --author "Someone <a@b.c>"
 block | git -c user.email=other@example.com commit -m "x"
 block | GIT_AUTHOR_EMAIL=other@example.com git commit -m "x"

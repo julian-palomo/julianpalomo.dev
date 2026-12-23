@@ -39,7 +39,7 @@ const toggle = (pressed: boolean) =>
 
 /**
  * How a change goes round, as a cycle of four actors on a diamond (DESIGN.md
- * section 18). The visitor steps through its ten steps: a marching line runs
+ * section 18). The visitor steps through its eleven steps: a marching line runs
  * from one actor to the next, a dot moves to the one that receives the
  * change, and a card under it (beside it from `lg`) says what happens, in
  * plain words or for developers. Nothing plays by itself, so the card is a

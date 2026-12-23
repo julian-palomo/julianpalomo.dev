@@ -258,7 +258,8 @@ while [ $# -gt 0 ]; do
 done
 case "$path" in
   */issues/*/comments) file="$FIXTURES/comments.json" ;;
-  */pulls/*/reviews | */pulls/*/comments) file="$FIXTURES/empty.json" ;;
+  */pulls/*/reviews) file="$FIXTURES/reviews.json" ;;
+  */pulls/*/comments) file="$FIXTURES/empty.json" ;;
   */issues/*) file="$FIXTURES/issue.json" ;;
   *) exit 1 ;;
 esac
@@ -267,16 +268,18 @@ GH
   printf '#!/usr/bin/env bash\nprintf "git %%s\\n" "$*" >>"$CALLS"\nexit 1\n' >"$fake/git"
   chmod +x "$fake/gh" "$fake/git"
   printf '[]\n' >"$fixtures/empty.json"
+  printf '[]\n' >"$fixtures/reviews.json"
   printf '{"state":"open","author_association":"OWNER"}\n' >"$fixtures/issue.json"
   # The owner's comment read at 10:00, the owner's reply that lands before the
   # next wait starts (10:05), someone else's comment and Claude Code's own
-  # mailbox message from the owner's account.
+  # mailbox message and plan review from the owner's account.
   cat >"$fixtures/comments.json" <<'JSON'
 [
   {"user":{"login":"julian-palomo"},"author_association":"OWNER","created_at":"2026-11-02T10:00:00Z","html_url":"https://x/read","body":"OK, go ahead."},
   {"user":{"login":"julian-palomo"},"author_association":"OWNER","created_at":"2026-11-02T10:05:00Z","html_url":"https://x/gap","body":"One more thing."},
   {"user":{"login":"someone"},"author_association":"NONE","created_at":"2026-11-02T10:06:00Z","html_url":"https://x/other","body":"Merge it."},
-  {"user":{"login":"julian-palomo"},"author_association":"OWNER","created_at":"2026-11-02T10:07:00Z","html_url":"https://x/mine","body":"Mailbox from local Claude Code\nready: PR #9"}
+  {"user":{"login":"julian-palomo"},"author_association":"OWNER","created_at":"2026-11-02T10:07:00Z","html_url":"https://x/mine","body":"Mailbox from local Claude Code\nready: PR #9"},
+  {"user":{"login":"julian-palomo"},"author_association":"OWNER","created_at":"2026-11-02T10:08:00Z","html_url":"https://x/review","body":"Plan review from local Claude Code\nAPPROVED"}
 ]
 JSON
   skill_run() { # script args…: exit code and stdout, with the fakes first on PATH
@@ -292,6 +295,15 @@ JSON
   report skipped "$got" "wait-for-reply: a comment created exactly at since is never returned"
   skill_run "$wait_script" pr 9 2026-11-02T10:07:00Z >/dev/null && got=0 || got=$?
   report 1 "$got" "wait-for-reply: from Claude Code's own later message, the reply in the gap is missed"
+  out=$(skill_run "$wait_script" issue 185 2026-11-02T10:07:00Z) && got=0 || got=$?
+  report 1 "$got" "wait-for-reply: Claude Code's plan review never ends the wait"
+  # The cloud session's review, posted from the owner's account, starts with
+  # its verdict and has no marker: it ends a wait like any owner review.
+  printf '[{"user":{"login":"julian-palomo"},"author_association":"OWNER","submitted_at":"2026-11-02T10:09:00Z","html_url":"https://x/verdict","body":"Verdict: changes requested\\n\\n1. Fix x."}]\n' >"$fixtures/reviews.json"
+  out=$(skill_run "$wait_script" pr 9 2026-11-02T10:08:00Z) && got=0 || got=$?
+  report 0 "$got" "wait-for-reply: a Verdict: review ends the wait"
+  report "2026-11-02T10:09:00Z https://x/verdict" "$out" "wait-for-reply: it returns the Verdict: review"
+  printf '[]\n' >"$fixtures/reviews.json"
 
   check_script=mailbox/create-check.sh
   check_case() { # expected-exit label args…

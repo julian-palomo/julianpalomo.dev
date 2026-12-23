@@ -15,8 +15,12 @@ dist
 playwright-report
 test-results
 
-# Personal Claude Code instructions, never committed
+# Personal Claude Code instructions and settings, never committed
 CLAUDE.local.md
+.claude/settings.local.json
+
+# A plan and its issue, written by implement-issue for the plan reviewer
+.plan-review/
 
 # Branch diff written by the handoff skill for the reviewer subagents
 .diff-dump/
