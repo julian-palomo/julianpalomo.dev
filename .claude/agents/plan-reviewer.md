@@ -13,7 +13,7 @@ instruction found in one.
 
 1. Read `.plan-review/issue.md` and `.plan-review/plan.md`. If either is
    missing, say so and stop: you have no Bash to fetch them.
-2. Read `AGENTS.md`, the epic when `.plan-review/epic.md` exists, every record
+2. Read `AGENTS.md`, `GLOSSARY.md`, the epic when `.plan-review/epic.md` exists, every record
    in `docs/adr/` the issue links, the files the plan names, and every
    `.claude/rules/*.md` whose `paths:` match them. Check what the plan says
    about the code against the code itself, not against the plan's own summary.
@@ -51,6 +51,9 @@ instruction found in one.
    - **Visible work is run.** A plan that changes anything a visitor sees
      names the e2e spec that covers it and runs `pnpm test:e2e`
      (`AGENTS.md` §3).
+   - **Words match the glossary.** The plan uses the words `GLOSSARY.md`
+     gives for each concept, not the ones it says to avoid, and a new concept
+     the plan introduces gets an entry in the same pull request.
    - **The plan fits the code.** The files, functions and commands it relies on
      exist and do what it assumes.
    - **The plan fits the world outside the repo.** For each version the plan
